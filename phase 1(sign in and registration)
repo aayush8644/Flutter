@@ -1,0 +1,658 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const CivilEvaluatorApp());
+}
+
+class CivilEvaluatorApp extends StatelessWidget {
+  const CivilEvaluatorApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Civil Evaluator',
+      theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
+      home: const LoginScreen(),
+    );
+  }
+}
+
+// ================= LOGIN SCREEN =================
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final email = TextEditingController();
+  final password = TextEditingController();
+
+  bool hidePassword = true;
+
+  void login() {
+    if (email.text.isEmpty || password.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter email and password')),
+      );
+      return;
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+    );
+  }
+
+  @override
+  void dispose() {
+    email.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(25),
+            child: Column(
+              children: [
+                const Icon(Icons.engineering, size: 90, color: Colors.blue),
+
+                const SizedBox(height: 15),
+
+                const Text(
+                  'CIVIL EVALUATOR',
+                  style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+                ),
+
+                const Text(
+                  'Smart Engineering Evaluation System',
+                  style: TextStyle(color: Colors.grey),
+                ),
+
+                const SizedBox(height: 45),
+
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Welcome Back!',
+                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Login to continue',
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ),
+
+                const SizedBox(height: 25),
+
+                TextField(
+                  controller: email,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: InputDecoration(
+                    labelText: 'Email Address',
+                    prefixIcon: const Icon(Icons.email_outlined),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                TextField(
+                  controller: password,
+                  obscureText: hidePassword,
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    prefixIcon: const Icon(Icons.lock_outline),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        hidePassword ? Icons.visibility_off : Icons.visibility,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          hidePassword = !hidePassword;
+                        });
+                      },
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton(
+                    onPressed: login,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('LOGIN', style: TextStyle(fontSize: 17)),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text("Don't have an account?"),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const RegisterScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text('Register'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ================= REGISTRATION SCREEN =================
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final name = TextEditingController();
+  final email = TextEditingController();
+  final phone = TextEditingController();
+  final password = TextEditingController();
+
+  void register() {
+    if (name.text.isEmpty ||
+        email.text.isEmpty ||
+        phone.text.isEmpty ||
+        password.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill in all fields')),
+      );
+      return;
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+    );
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    email.dispose();
+    phone.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Create Account')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(25),
+        child: Column(
+          children: [
+            const Icon(Icons.person_add_alt_1, size: 75, color: Colors.blue),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              'Create Your Account',
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 30),
+
+            TextField(
+              controller: name,
+              decoration: const InputDecoration(
+                labelText: 'Full Name',
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            TextField(
+              controller: email,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(
+                labelText: 'Email Address',
+                prefixIcon: Icon(Icons.email),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            TextField(
+              controller: phone,
+              keyboardType: TextInputType.phone,
+              decoration: const InputDecoration(
+                labelText: 'Phone Number',
+                prefixIcon: Icon(Icons.phone),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            TextField(
+              controller: password,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: 'Password',
+                prefixIcon: Icon(Icons.lock),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton(
+                onPressed: register,
+                child: const Text('CREATE ACCOUNT'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ================= DASHBOARD SCREEN =================
+
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        title: const Text('Civil Evaluator'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+                (route) => false,
+              );
+            },
+          ),
+        ],
+      ),
+
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Hello, Evaluator!',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 5),
+
+            const Text(
+              'Welcome to your evaluation dashboard.',
+              style: TextStyle(color: Colors.grey),
+            ),
+
+            const SizedBox(height: 25),
+
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: Colors.blue,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.apartment, color: Colors.white, size: 45),
+                  SizedBox(height: 15),
+                  Text(
+                    'Civil Engineering Projects',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Manage inspections, evaluations and reports.',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            const Text(
+              'Overview',
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 15),
+
+            Row(
+              children: [
+                Expanded(
+                  child: statCard('0', 'Total Reports', Icons.description),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: statCard('0', 'Pending', Icons.pending_actions),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 25),
+
+            const Text(
+              'Main Features',
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 12),
+
+            featureCard(
+              context,
+              'Start New Evaluation',
+              'Create a new building evaluation',
+              Icons.add_circle,
+              Colors.blue,
+            ),
+
+            featureCard(
+              context,
+              'Projects',
+              'View all civil engineering projects',
+              Icons.apartment,
+              Colors.orange,
+            ),
+
+            featureCard(
+              context,
+              'Evaluation Reports',
+              'View completed inspection reports',
+              Icons.description,
+              Colors.green,
+            ),
+
+            featureCard(
+              context,
+              'Profile',
+              'Manage your account information',
+              Icons.person,
+              Colors.purple,
+            ),
+          ],
+        ),
+      ),
+
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: 0,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.business), label: 'Projects'),
+          NavigationDestination(icon: Icon(Icons.assessment), label: 'Reports'),
+          NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+
+  Widget statCard(String value, String title, IconData icon) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          children: [
+            Icon(icon, color: Colors.blue, size: 32),
+            const SizedBox(height: 10),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.grey),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget featureCard(
+    BuildContext context,
+    String title,
+    String subtitle,
+    IconData icon,
+    Color color,
+  ) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(12),
+        leading: CircleAvatar(
+          backgroundColor: color.withOpacity(0.12),
+          child: Icon(icon, color: color),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 17),
+        onTap: () {
+          if (title == 'Start New Evaluation') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NewEvaluationScreen(),
+              ),
+            );
+          } else {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text('$title coming soon')));
+          }
+        },
+      ),
+    );
+  }
+}
+
+// ================= NEW EVALUATION SCREEN =================
+
+class NewEvaluationScreen extends StatefulWidget {
+  const NewEvaluationScreen({super.key});
+
+  @override
+  State<NewEvaluationScreen> createState() => _NewEvaluationScreenState();
+}
+
+class _NewEvaluationScreenState extends State<NewEvaluationScreen> {
+  final projectName = TextEditingController();
+  final ownerName = TextEditingController();
+  final location = TextEditingController();
+
+  String buildingType = 'Residential';
+
+  @override
+  void dispose() {
+    projectName.dispose();
+    ownerName.dispose();
+    location.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('New Evaluation'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Project Information',
+              style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 20),
+
+            TextField(
+              controller: projectName,
+              decoration: const InputDecoration(
+                labelText: 'Project Name',
+                prefixIcon: Icon(Icons.apartment),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            TextField(
+              controller: ownerName,
+              decoration: const InputDecoration(
+                labelText: 'Owner Name',
+                prefixIcon: Icon(Icons.person),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            TextField(
+              controller: location,
+              decoration: const InputDecoration(
+                labelText: 'Project Location',
+                prefixIcon: Icon(Icons.location_on),
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 18),
+
+            DropdownButtonFormField<String>(
+              value: buildingType,
+              decoration: const InputDecoration(
+                labelText: 'Building Type',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(
+                  value: 'Residential',
+                  child: Text('Residential'),
+                ),
+                DropdownMenuItem(
+                  value: 'Commercial',
+                  child: Text('Commercial'),
+                ),
+                DropdownMenuItem(
+                  value: 'Industrial',
+                  child: Text('Industrial'),
+                ),
+                DropdownMenuItem(
+                  value: 'Institutional',
+                  child: Text('Institutional'),
+                ),
+              ],
+              onChanged: (value) {
+                setState(() {
+                  buildingType = value!;
+                });
+              },
+            ),
+
+            const SizedBox(height: 30),
+
+            SizedBox(
+              width: double.infinity,
+              height: 55,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  if (projectName.text.isEmpty ||
+                      ownerName.text.isEmpty ||
+                      location.text.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Please complete all fields'),
+                      ),
+                    );
+                    return;
+                  }
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Project information entered successfully!',
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.save),
+                label: const Text('SAVE PROJECT'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
